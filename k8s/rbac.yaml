@@ -1,0 +1,25 @@
+# Phase 9: Role-Based Access Control (least privilege)
+apiVersion: v1
+kind: ServiceAccount
+metadata: {name: taskmanager-sa, namespace: taskmanager}
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: Role
+metadata: {name: app-reader, namespace: taskmanager}
+rules:
+  - apiGroups: [""]
+    resources: [pods, services, configmaps]
+    verbs: [get, list, watch]
+---
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata: {name: app-reader-binding, namespace: taskmanager}
+subjects: [{kind: ServiceAccount, name: taskmanager-sa, namespace: taskmanager}]
+roleRef: {kind: Role, name: app-reader, apiGroup: rbac.authorization.k8s.io}
+---
+# Read-only "developer" user group; deployers get edit rights
+apiVersion: rbac.authorization.k8s.io/v1
+kind: RoleBinding
+metadata: {name: developers-view, namespace: taskmanager}
+subjects: [{kind: Group, name: developers, apiGroup: rbac.authorization.k8s.io}]
+roleRef: {kind: ClusterRole, name: view, apiGroup: rbac.authorization.k8s.io}

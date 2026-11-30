@@ -1,0 +1,8 @@
+# Run SonarQube locally: docker compose -f security/sonarqube-docker-compose.yml up -d  (http://localhost:9000, admin/admin)
+services:
+  sonarqube:
+    image: sonarqube:lts-community
+    ports: ["9000:9000"]
+    volumes: [sonar_data:/opt/sonarqube/data]
+volumes:
+  sonar_data:

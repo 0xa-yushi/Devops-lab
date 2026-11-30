@@ -1,0 +1,5 @@
+app_image: YOUR_DOCKERHUB_USER/taskmanager:latest
+app_namespace: taskmanager
+k8s_version: "1.30"
+repo_url: https://github.com/YOUR_GITHUB_USER/task-manager-devops.git
+app_log_level: INFO

@@ -1,0 +1,11 @@
+groups:
+  - name: taskmanager
+    rules:
+      - alert: AppDown
+        expr: up{job="taskmanager"} == 0
+        for: 1m
+        labels: {severity: critical}
+      - alert: HighErrorRate
+        expr: sum(rate(http_requests_total{status=~"5.."}[5m])) > 0.5
+        for: 2m
+        labels: {severity: warning}

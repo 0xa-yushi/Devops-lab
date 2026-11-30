@@ -1,5 +1,0 @@
-# Run everything:  ansible-playbook site.yml --ask-vault-pass
-- import_playbook: install_docker.yml
-- import_playbook: install_kubernetes.yml
-- import_playbook: configure.yml
-- import_playbook: deploy_app.yml

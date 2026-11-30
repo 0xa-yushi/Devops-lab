@@ -1,3 +1,0 @@
-# cp to vault.yml then: ansible-vault encrypt group_vars/vault.yml
-vault_db_password: "ChangeMe123"
-vault_secret_key: "long-random-string"

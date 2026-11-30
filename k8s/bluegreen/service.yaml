@@ -1,8 +1,0 @@
-# Live traffic goes to whichever color the selector points at.
-apiVersion: v1
-kind: Service
-metadata: {name: taskmanager-live, namespace: taskmanager}
-spec:
-  type: NodePort
-  selector: {app: taskmanager-bg, color: blue}   # switch to green to cut over
-  ports: [{port: 80, targetPort: 5000, nodePort: 30090}]
